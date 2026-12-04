@@ -38,10 +38,13 @@ Courses, calendar due dates, grades, assignments, submission metadata, announcem
 ```sh
 .venv/bin/python safari-reader/test_security.py
 node safari-reader/test_extension.cjs
+node safari-reader/test_chromium.cjs
 .venv/bin/python safari-reader/test_protocol.py
+.venv/bin/python safari-reader/test_planner.py
+.venv/bin/python safari-reader/test_cs135.py
 ```
 
-These use synthetic data and do not access your university account.
+These use synthetic data and do not access your university account. On a configured Mac, run `.venv/bin/python safari-reader/test_documents.py` to exercise protected PDF, Office, HTML and text parsing. Run `VERIFY_DOCUMENT_ISOLATION=1 .venv/bin/python safari-reader/test_calendar.py` to exercise the calendar fixture through the actual OS-protected reader. On Linux, running the calendar test without that opt-in checks only calendar parsing, not process isolation.
 
 ## Disconnect
 
